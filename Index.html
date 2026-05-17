@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Cinematic JSON Prompt Engine</title>
+    <!-- Tailwind CSS for modern styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        darkBg: '#090D16',
+                        cardBg: '#111827',
+                        inputBg: '#1F2937',
+                        accent: '#38BDF8',
+                        accentHover: '#0EA5E9'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-darkBg text-slate-100 min-h-screen font-sans antialiased">
+
+    <div class="max-w-7xl mx-auto px-4 py-8">
+        <!-- Header -->
+        <header class="mb-8 border-b border-slate-800 pb-6">
+            <h1 class="text-3xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-indigo-500">
+                Master Video JSON Prompt Generator <span class="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700">v2.5-Live</span>
+            </h1>
+            <p class="text-slate-400 mt-2 text-sm">
+                Inject multi-point cinematic perspectives, dynamic light fields, and randomized asset variations into raw concepts for production-tier video diffusion.
+            </p>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <!-- Left Column: Inputs (5 Cols) -->
+            <div class="lg:col-span-5 bg-cardBg p-6 rounded-xl border border-slate-800 shadow-xl space-y-5 h-fit">
+                <h2 class="text-lg font-bold text-sky-400 flex items-center gap-2 border-b border-slate-800 pb-2">
+                    <span>🎬</span> Variable Setup
+                </h2>
+
+                <div>
+                    <label for="topic" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Subject / Topic</label>
+                    <input type="text" id="topic" placeholder="e.g., 3D Cube Stack, Monstera Leaf, Cute Donut" 
+                        class="w-full bg-inputBg border border-slate-700 rounded-lg px-4 py-2.5 text-slate-100 focus:outline-none focus:border-accent transition-colors">
+                </div>
+
+                <div>
+                    <label for="description" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Workflow Step Breakdown (Comma-Separated or Plain Text)</label>
+                    <textarea id="description" rows="4" placeholder="e.g., Draw front square, Add angled depth lines, Connect outer back lines, Add background foliage details" 
+                        class="w-full bg-inputBg border border-slate-700 rounded-lg px-4 py-2.5 text-slate-100 focus:outline-none focus:border-accent transition-colors resize-none text-sm"></textarea>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label for="cameraAngle" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Camera Angle & Shot</label>
+                        <select id="cameraAngle" class="w-full bg-inputBg border border-slate-700 rounded-lg px-3 py-2.5 text-slate-100 text-sm focus:outline-none focus:border-accent transition-colors">
+                            <option value="top-down close-up angled view">Top-Down Close-Up Angled View</option>
+                            <option value="over-the-shoulder 45-degree cinematic perspective">Over-The-Shoulder 45° Cinematic View</option>
+                            <option value="true 90-degree top-down orthographic tracking macro">True 90° Orthographic Macro</option>
+                            <option value="extreme macro close-up, focal tracking tilt">Extreme Macro Tracking Tilt</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="lighting" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Lighting Effect Profile</label>
+                        <select id="lighting" class="w-full bg-inputBg border border-slate-700 rounded-lg px-3 py-2.5 text-slate-100 text-sm focus:outline-none focus:border-accent transition-colors">
+                            <option value="soft natural lighting, minimal diffused micro-shadows">Soft Natural Studio Light</option>
+                            <option value="warm golden hour side-lighting (2700K), soft long atmospheric shadows">Warm Golden Hour Side-Lit</option>
+                            <option value="high-contrast volumetric dramatic chiascuro lighting, crisp linear shadows">Dramatic Volumetric Chiaroscuro</option>
+                            <option value="neutral crisp clean 5600K laboratory diffused lighting, zero glare">Neutral 5600K Balanced Diffused</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label for="duration" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Duration (Seconds)</label>
+                        <input type="number" id="duration" value="20" min="5" max="60"
+                            class="w-full bg-inputBg border border-slate-700 rounded-lg px-4 py-2.5 text-slate-100 text-sm focus:outline-none focus:border-accent transition-colors">
+                    </div>
+                    <div>
+                        <label for="aspectRatio" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Aspect Ratio</label>
+                        <select id="aspectRatio" class="w-full bg-inputBg border border-slate-700 rounded-lg px-3 py-2.5 text-slate-100 text-sm focus:outline-none focus:border-accent transition-colors">
+                            <option value="9:16">9:16 (Vertical Short-form)</option>
+                            <option value="16:9">16:9 (Horizontal Widescreen)</option>
+                            <option value="1:1">1:1 (Square Feed)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button onclick="generatePromptPro()" 
+                    class="w-full bg-accent hover:bg-accentHover text-darkBg font-bold py-3 px-6 rounded-lg shadow-lg transition-all transform hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-2 mt-2">
+                    <span>🔄</span> Generate Unique High-Def Prompt
+                </button>
+            </div>
+
+            <!-- Right Column: Code Output (7 Cols) -->
+            <div class="lg:col-span-7 flex flex-col h-full min-h-[580px]">
+                <div class="bg-cardBg p-4 rounded-t-xl border-t border-x border-slate-800 flex justify-between items-center bg-slate-900/40">
+                    <span class="text-xs font-mono text-slate-400 uppercase tracking-wider">Upscaled Dynamic JSON Output</span>
+                    <button onclick="copyToClipboard()" id="copyBtn"
+                        class="text-xs bg-slate-800 hover:bg-slate-700 px-3 py-1.5 rounded text-slate-200 transition-colors flex items-center gap-1.5 border border-slate-700">
+                        <span>📋</span> Copy Code Block
+                    </button>
+                </div>
+                <div class="flex-1 bg-slate-950 p-4 rounded-b-xl border border-slate-800 overflow-auto font-mono text-xs leading-relaxed text-cyan-400 max-h-[640px] shadow-inner relative">
+                    <pre id="jsonOutput" class="whitespace-pre-wrap">Fill out subject properties and trigger execution matrix...</pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Randomization & Prompt Generation Engine Logic -->
+    <script>
+        // Variation pools to guarantee distinct random features across generations
+        const surfacesPool = [
+            "white heavy-tooth sketchbook on minimalist white painted wooden table",
+            "premium 240gsm cold-press cream-tinted cotton canvas sheet on dark walnut wood grain desk",
+            "acid-free ultra-smooth mixed media pad paper overlaying a rustic light oak architecture tabletop",
+            "smooth fine-grain minimalist white sketchpad layered across a neutral concrete workspace plate"
+        ];
+
+        const instrumentsPool = [
+            { type: "stylish white fine-line tech pen with matte copper and red accents", details: "Precision 0.5mm steel engineering nib, clean ink distribution channels" },
+            { type: "matte black professional technical drawing rapidograph pen", details: "Polished brass protective accents, visible uniform reservoir matrix" },
+            { type: "traditional hexagonal cedar-cased 2B graphite fine-art pencil", details: "Pristine tapered carbon core point, metallic edge line tracking" },
+            { type: "minimalist brushed aluminum archival pigment fineliner", details: "Hard fiber tip profile, constant micro-fluid dynamic feed" }
+        ];
+
+        const moodPool = [
+            "calm, satisfying, ultra-minimalist, pure ASMR focus, therapeutic rhythm",
+            "cozy, warm, highly satisfying, relaxed studio environment vibe, flawless pacing",
+            "hypnotic, clean, academic precision focus, highly structured composition layout",
+            "serene, meditative, architectural drawing style clarity, high visual comfort"
+        ];
+
+        const textAnimationPool = [
+            "fade in, sequentially step-by-step with soft easing curves",
+            "slide up combined with elegant alpha-fade, card component rendering",
+            "snappy spring-loaded bounce transition layout, displaying component arrays instantly",
+            "soft blur-dissolve transition interpolation running on keyframe triggers"
+        ];
+
+        const emojiPool = ["✍️", "✨", "📐", "🎨", "✏️", "🔮", "🔍"];
+
+        function getRandomElement(arr) {
+            return arr[Math.floor(Math.random() * arr.length)];
+        }
+
+        function generatePromptPro() {
+            const topic = document.getElementById('topic').value.trim() || 'Minimalist Geometric Form';
+            const rawDesc = document.getElementById('description').value.trim();
+            const duration = parseInt(document.getElementById('duration').value) || 20;
+            const aspect = document.getElementById('aspectRatio').value;
+            const selectedCamera = document.getElementById('cameraAngle').value;
+            const selectedLighting = document.getElementById('lighting').value;
+
+            // Pick randomized variations to diversify output profiles
+            const randomSurface = getRandomElement(surfacesPool);
+            const randomInstrument = getRandomElement(instrumentsPool);
+            const randomMood = getRandomElement(moodPool);
+            const randomTextAnim = getRandomElement(textAnimationPool);
+            const randomEmoji1 = getRandomElement(emojiPool);
+            const randomEmoji2 = getRandomElement(emojiPool);
+
+            // Audio configuration adaptations
+            let primaryAudio = "ASMR crisp technical pen ink traction sounds only, isolated room acoustic profile, no music, no vocal overlays";
+            let drawingStyle = "clean black ink master line-art geometry, highly uniform lines, no hand jitter, no color fills, no digital shading templates";
+            let negativePrompt = "colored ink fills, gradients, messy charcoal dust, graphite smudges, crosshatching layers, shaky camera frame, light flicker artifacts, background synthetic hum, talking track";
+
+            if (randomInstrument.type.includes('pencil') || topic.toLowerCase().includes('pencil') || rawDesc.toLowerCase().includes('pencil')) {
+                primaryAudio = "Tactile, grainy rhythmic ASMR drawing sounds of carbon graphite micro-deposits grinding over textured paper grain";
+                drawingStyle = "fine-line micro-detailed pencil sketching layout, subtle uniform line weighting, structural guides intact";
+                negativePrompt = "heavy wet ink bleeding, solid color painting arrays, colored accents, synthetic computer graphics look, shaky camera frame, room ambient talking sound layers";
+            }
+
+            // Parse raw workflow text inputs into discrete step entities
+            let customActions = [];
+            if (rawDesc) {
+                // Split by comma or lines
+                customActions = rawDesc.split(/[,\n]+/).map(item => item.trim()).filter(item => item.length > 0);
+            }
+
+            // Fallback default workflows if input description framework is blank
+            if (customActions.length === 0) {
+                customActions = [
+                    `Outline foundational structural layout bounds of the ${topic}`,
+                    `Apply clean micro-detailed primary lines defining core shape aspects`,
+                    `Integrate advanced ancillary line assets to build complete depth metrics`,
+                    `Perform clean execution stabilization sweep, establishing complete perspective presentation`
+                ];
+            }
+
+            // Build dynamic professional pipeline processing logs
+            const computedSteps = [];
+            const stepCount = customActions.length;
+            
+            customActions.forEach((action, index) => {
+                const stepNum = index + 1;
+                let stepEmoji = (stepNum === stepCount) ? "😊✍️" : getRandomElement(emojiPool);
+                
+                computedSteps.push({
+                    "step_number": stepNum,
+                    "action_sequence_detail": action,
+                    "caption_rendering": {
+                        "text_string": `${stepNum}. ${action.substring(0, 32)}${action.length > 32 ? '...' : ''} ${stepEmoji}`,
+                        "sub_caption_tip": stepNum === 2 ? "(Maintain precise parallel perspective margins)" : null,
+                        "timeline_trigger": stepNum === 1 ? "instantly on drawing step synchronization onset" : `triggered precisely at step ${stepNum} marker intersection`
+                    }
+                });
+            });
+
+            // Concluding static hold segment setup
+            computedSteps.push({
+                "step_number": stepCount + 1,
+                "action_sequence_detail": "Complete withdrawal of drawing hand from camera canvas arena. Hold pure structural beauty framework shot.",
+                "caption_rendering": {
+                    "text_string": `That is the final blueprint execution ${randomEmoji1}`,
+                    "sub_caption_tip": null,
+                    "timeline_trigger": "appears at end point sequence block, sustaining for 1.5 seconds"
+                }
+            });
+
+            // Compile Master High-Definition JSON Document Schema
+            const advancedProSchema = {
+                "prompt_generator_meta": {
+                    "version": "2.5-ProMaster",
+                    "engine_target": "Cinematic Diffusion Video Framework Targets (Veo / Sora Models)",
+                    "generation_uniqueness_seed": Math.floor(Math.random() * 100000)
+                },
+                "prompt_name": `Satisfying Drawing Tutorial Engine - High Fidelity ${topic}`,
+                "subject": topic,
+                "video_config": {
+                    "duration_seconds": duration,
+                    "aspect_ratio": aspect,
+                    "presentation_style": "High-definition time-lapse graphic presentation execution",
+                    "multi_channel_audio_profile": {
+                        "primary_asmr_layer": primaryAudio,
+                        "room_noise_floor": "Ultra-low ambient decay setting, absolute environmental room capture sound isolation"
+                    }
+                },
+                "cinematic_aesthetic_parameters": {
+                    "view_cinematography": selectedCamera,
+                    "lighting_profile": selectedLighting,
+                    "canvas_surface_texture": randomSurface,
+                    "human_element": {
+                        "active_hand": "Right hand visible, stabilized tracking, flawless skin definition visibility metrics",
+                        "anatomical_shadowing": "Biologically synchronized tool shadow paths changing linearly with structural pen motion coordinate mapping"
+                    },
+                    "creation_instrument": {
+                        "instrument_type": randomInstrument.type,
+                        "macro_aesthetic_details": randomInstrument.details
+                    },
+                    "artistic_profile": {
+                        "drawing_style": drawingStyle,
+                        "tonal_mood_vibe": randomMood,
+                        "motion_interpolation": "Fluid uniform frame rate time-lapse sequencing, clean tool tip focus point, rhythmic hand lift tracking loops"
+                    }
+                },
+                "cinematic_title_card": {
+                    "text_overlay_header": `How To Master Drawing: ${topic} ${randomEmoji2}`,
+                    "display_duration_seconds": 2.0,
+                    "cinematic_transition_fx": "Elegant alpha-fade injection from pure dark field matrix directly into core tracking line sequence"
+                },
+                "production_tutorial_timeline": computedSteps,
+                "ui_typography_render": {
+                    "container_format_style": "Modern semi-translucent frosted glass design block, 45% background layout opacity, integrated 12px Gaussian blur overlay system, sleek rounded drop shadow chassis text plates",
+                    "font_color_matrix": {
+                        "base_text": "#111827",
+                        "highlight_accents": "#0284C7"
+                    },
+                    "screen_safe_position": "Centered safe lower-third layout quadrant frame alignment, 8% buffer padding safely clear from structural bounding border",
+                    "motion_graphics_behavior": randomTextAnim
+                },
+                "master_negative_prompt": negativePrompt
+            };
+
+            // Output data formatting stream render
+            document.getElementById('jsonOutput').textContent = JSON.stringify(advancedProSchema, null, 2);
+        }
+
+        function copyToClipboard() {
+            const codeText = document.getElementById('jsonOutput').textContent;
+            if(codeText.startsWith('Fill out subject')) return;
+            
+            navigator.clipboard.writeText(codeText).then(() => {
+                const copyBtn = document.getElementById('copyBtn');
+                copyBtn.innerHTML = '<span>✅</span> Output Copied!';
+                copyBtn.classList.remove('bg-slate-800');
+                copyBtn.classList.add('bg-emerald-800');
+                
+                setTimeout(() => {
+                    copyBtn.innerHTML = '<span>📋</span> Copy Code Block';
+                    copyBtn.classList.remove('bg-emerald-800');
+                    copyBtn.classList.add('bg-slate-800');
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>
